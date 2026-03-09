@@ -9,7 +9,7 @@ import java.util.Scanner;
  * a valid unit is provided. The program repeats if the user enters yes.
  *
  * @author Samreet Kaur
- * @version v1.0
+ * @version v2.0
  * @since 2026
  */
 
@@ -28,9 +28,11 @@ public class Temperature
         do {
             
             
-            System.out.print("Enter a number, space, and C or F (example: 100 F): ");
-            inputTemp = keyboard.nextDouble();
-            inputUnit = keyboard.next().toUpperCase().charAt(0);
+            System.out.print("Enter a whole number, a space, and C or F (ie 100 F converts to Cels): ");
+            String input = keyboard.next().toUpperCase();
+
+            inputUnit = input.charAt(input.length() - 1);
+            inputTemp = Double.parseDouble(input.substring(0, input.length() - 1));
 
             //while loop for validating unit input
             while (!(inputUnit == 'C' || inputUnit == 'F'))
@@ -43,12 +45,12 @@ public class Temperature
             if (inputUnit == 'F')
             {
                 outputTemp = (inputTemp - 32) * 5.0 / 9;
-                System.out.printf("%.1f F = %.1f C\n", inputTemp, outputTemp);
+                System.out.printf("%.0fF converted is: %.1fC\n", inputTemp, outputTemp);
             }
             else
             {
                 outputTemp = inputTemp * 9.0 / 5 + 32;
-                System.out.printf("%.1f C = %.1f F\n", inputTemp, outputTemp);
+                System.out.printf("%.0fC converted is: %.1fF\n", inputTemp, outputTemp);
             }
 
             // Ask user if they want another conversion
